@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three qubits are permitted and two qubits belong to the background case recalled by the authors. The quantifiers allow a witness of either parity.",
+      "clause": "existence-and-inequality",
+      "conclusion": "The final relation requires distinct real values for the power of the same matrix and of its adjoint. Either ordering of those two values satisfies the inequality.",
+      "definitions": "One binary label per qubit gives the computational basis of the complex tensor product. A square complex matrix indexed by these labels represents an operator on that space.",
+      "dependencies": "The interpretation uses the definitions of both powers in Equations One and Two and the generalized geometric measure in Appendix A, subsection One.",
+      "hypotheses": "At least three qubits implement the move beyond the bipartite regime at the end of Section Two, subsection A. The two conjugate-transpose identities assert unitarity.",
+      "nonvacuity": "The first permitted size has a finite computational basis and admits unitary operators, including the identity. The identity has equal powers, so unitarity alone does not supply a witness.",
+      "quantifiers": "The question seeks one multipartite size and one unitary at that size. The natural number quantifier precedes the matrix quantifier because the matrix index type depends on the size.",
+      "scope_and_credit": "Mrinmoy Samanta, Sudipta Mondal and Aditi Sen (De) ask this existence question on page two. Their evidence on page four comes from numerical maximization in the two circuit constructions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero amplitudes and product basis vectors occur within the domain. The squared norm condition excludes a zero vector and excludes a zero local factor.",
+      "clause": "fully-separable-inputs",
+      "conclusion": "The subtype identifies exactly the fully separable pure inputs used in both power definitions. Joint normalization permits an equivalent representation by individually normalized factors.",
+      "definitions": "The normalized product of single-qubit pure states has one amplitude equal to the product of its local amplitudes at each joint computational-basis label.",
+      "dependencies": "The fixed tensor basis splits into one binary label per qubit. The norm of a pure tensor is the product of the local norms, so normalized local factors give the same joint family.",
+      "hypotheses": "Each allowed input must have squared norm one and completely factor across all qubits. Complex local amplitudes retain arbitrary relative phases.",
+      "nonvacuity": "The all-zero computational-basis vector, with amplitude one at the all-zero label and zero elsewhere, is a normalized product vector at every allowed size.",
+      "quantifiers": "At each fixed qubit count the input family ranges over every normalized vector admitting one complex two-component factor for each qubit. The product identity holds at every basis index.",
+      "scope_and_credit": "The fully separable input family comes from the discussion of Equations One and Two on page two. Appendix A describes variants with other input families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton blocks are allowed and empty blocks are excluded. A fully separable state belongs to this family because its factors can be grouped along any nontrivial cut.",
+      "clause": "biseparable-overlap-states",
+      "conclusion": "The subtype is the normalized non-genuinely multipartite entangled pure-state family over which the inner overlap is optimized in the measure.",
+      "definitions": "A pure state fails to be genuinely multipartite entangled precisely when it factors across a nontrivial cut. Lean indexes the two factors by the restrictions of the basis label to complementary blocks.",
+      "dependencies": "The complement is taken inside the finite qubit index set. A partition specifies independent binary assignments to both blocks, which together determine the joint basis index.",
+      "hypotheses": "The global vector has squared norm one and each block of the chosen cut is nonempty. Entanglement within either block is allowed by the unrestricted block amplitudes.",
+      "nonvacuity": "A singleton qubit and the remaining qubits provide a nontrivial cut at every allowed size. The all-zero computational-basis vector factors across that cut.",
+      "quantifiers": "For each candidate overlap state there must exist a bipartition and two block factors whose product gives every joint amplitude. The cut may vary with the candidate.",
+      "scope_and_credit": "Appendix A, subsection One attributes the generalized geometric measure to the cited literature and uses the family of non-genuinely multipartite entangled states in its definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A normalized biseparable output can overlap with itself with squared modulus one. The Cauchy–Schwarz inequality bounds all squared overlaps by one in the normalized setting.",
+      "clause": "generalized-geometric-measure",
+      "conclusion": "The real supremum in the formula equals the stated overlap maximum because it is the supremum of a continuous function on a nonempty compact family.",
+      "definitions": "The dot product of the conjugated candidate amplitudes with the output amplitudes is their complex inner product. Taking its squared modulus and subtracting the maximum from one gives the measure.",
+      "dependencies": "Complex conjugation implements the first-slot conjugate of the overlap. Compactness and continuity justify attainment of the real supremum used in the Lean expression.",
+      "hypotheses": "The power definitions evaluate the measure on the result of a unitary or its adjoint acting on a norm-one input. Both actions preserve that norm.",
+      "nonvacuity": "The biseparable family contains product basis vectors and is a finite union of compact images of products of unit spheres, one image for each nontrivial cut.",
+      "quantifiers": "For each normalized pure output, the inner optimization ranges over all normalized pure states in the biseparable family. The output may be genuinely entangled.",
+      "scope_and_credit": "The overlap formula is the generalized geometric measure stated in Appendix A, subsection One, with the authors citing earlier work on that measure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A unitary equal to its adjoint gives the same optimization on both sides. The proof obligation concerns the existence of a pair of different optimized values at an allowed size.",
+      "clause": "entangling-and-disentangling-powers",
+      "conclusion": "The two real suprema represent the two maxima in the source. Their inequality compares the separately optimized values for the unitary and its adjoint.",
+      "definitions": "The matrix-vector product applies the unitary to an input. Applying the same definition to the conjugate transpose yields the disentangling power in Equation Two.",
+      "dependencies": "The argument uses finite-dimensional matrix action, preservation of norm under a unitary and attainment of the maxima on compact state families. These identify the intended meaning of the suprema.",
+      "hypotheses": "Both operators act on the same finite complex space and are unitary. The optimizations start with normalized fully separable pure states and evaluate the same output measure.",
+      "nonvacuity": "The input family is a nonempty compact image of the product of local unit spheres. Continuity of the measure on normalized states follows by maximizing continuous overlap over a fixed compact family.",
+      "quantifiers": "At a fixed size and for a given unitary, each power ranges independently over all fully separable pure inputs. The maximizing inputs may differ between the two powers.",
+      "scope_and_credit": "Equations One and Two define the powers used here. Section Three, subsection One reports numerical evidence for their inequality for certain non-diagonal circuits.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "509ae86184922f1d6dce20bb19042046379f29af4c67c1fa6ec4cb851278ced6",
+  "repository": "lean4human/L4H-20261211-190012-4BD6-UnequalEntanglingAndDisentanglingPowersOfQubitUnitaries",
+  "reviewer_operation": "site-review-wrc_femhSSupchgwJrHNUf1jwCXS-4Wtru3ZSkQPx5o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The closing paragraph of Section Two, subsection A supplies the multipartite existence question. Equations One and Two and Appendix A, subsection One supply both state families and each maximization. The frozen manuscript expresses the unitary domain, the multipartite lower bound and the exact inequality. The Lean target reproduces these clauses in the computational basis, with attained maxima represented by suprema. The circuit constructions and Figure Two are credited as numerical evidence in the same preprint.",
+  "source_digest": "defe0886154eaeadf7a00a9cedbe52c70f5a083529372ae47c4274e878bd1604",
+  "target_id": "proposition"
+}
