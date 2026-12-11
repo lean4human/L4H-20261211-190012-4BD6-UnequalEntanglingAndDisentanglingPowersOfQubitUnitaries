@@ -24,6 +24,30 @@
           "value": "本题考察同一个多量子比特酉算子及其伴随从完全可分纯态出发所能生成的真正多体纠缠的最大值是否可以不同。"
         }
       },
+      "review": {
+        "boundary_cases": "Three qubits are the first allowed case. Either parity is permitted. Both blocks of any bipartition must contain a qubit.",
+        "correspondence": {
+          "conclusion": "The existential witness must have different maximum generalized geometric measure values under its forward and adjoint actions on fully separable pure inputs.",
+          "correspondence": "The finite binary basis indexes the complex amplitudes, product factorizations specify the state subtypes, the supremum represents each attained maximum and the conjugate transpose represents the adjoint.",
+          "definitions": "Equations One and Two give the optimizations over fully separable pure states. Appendix A, subsection One defines the measure through the overlap with non-genuinely multipartite entangled pure states.",
+          "hypotheses": "The domain is an integer number of qubits of at least three and a complex unitary on the resulting tensor product. Input and comparison states are normalized.",
+          "reviewer": "site-review-wrc_femhSSupchgwJrHNUf1jwCXS-4Wtru3ZSkQPx5o",
+          "scope": "The proposition follows the existence question on page two. The introduction discusses persistence at arbitrary system sizes. Appendix B, subsection Three proposes equality for arbitrary diagonal unitaries.",
+          "source_statement": "The closing paragraph of Section Two, subsection A asks whether a unitary and its adjoint can exhibit unequal powers in a multipartite regime."
+        },
+        "dependencies": "The interpretation uses the two power definitions and generalized geometric measure in the paper and finite-dimensional compactness for the supremum formulation. The Lean target imports Mathlib.",
+        "domains": "Use the complex tensor product of two-dimensional spaces, real measure values and a finite qubit index set with at least three elements.",
+        "evidence": {
+          "audit_sha256": "e82048e20f9a452e07a1f8707bb859df4843ebab28ab41adb916f99a31e968eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "509ae86184922f1d6dce20bb19042046379f29af4c67c1fa6ec4cb851278ced6"
+        },
+        "nonvacuity": "Product basis vectors belong to both optimization families and unitary matrices exist at each size. A witness must additionally satisfy the strict inequality of the two maxima.",
+        "preparer": "site-publication-3987b8358f3a79524b1f0e29c6ab357b5ece57ae",
+        "reviewer": "site-review-wrc_femhSSupchgwJrHNUf1jwCXS-4Wtru3ZSkQPx5o",
+        "source_sha256": "defe0886154eaeadf7a00a9cedbe52c70f5a083529372ae47c4274e878bd1604",
+        "target_digest": "237615f47728a668a51a3fc06716a79528d2da34ac63aec43095e59749010bda"
+      },
       "source": {
         "authors": [
           "Mrinmoy Samanta",
@@ -36,7 +60,7 @@
         "revision": "3987b8358f3a79524b1f0e29c6ab357b5ece57ae",
         "sha256": "defe0886154eaeadf7a00a9cedbe52c70f5a083529372ae47c4274e878bd1604"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "237615f47728a668a51a3fc06716a79528d2da34ac63aec43095e59749010bda"
     }
   }
