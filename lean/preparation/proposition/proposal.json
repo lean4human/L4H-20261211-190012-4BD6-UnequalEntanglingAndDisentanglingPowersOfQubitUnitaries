@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an integer $N\\ge 3$ and a unitary operator $U$ on $(\\mathbb C^2)^{\\otimes N}$ such that\n$$E_N(U)\\ne D_N(U)?$$",
+      "id": "existence-and-inequality",
+      "lean_fragment": "  ∃ N : ℕ, 3 ≤ N ∧\n    let Basis := Fin N → Fin 2\n    let FullySeparable := {ψ : Basis → ℂ //\n      (∑ x, Complex.normSq (ψ x) = 1) ∧\n        ∃ p : Fin N → Fin 2 → ℂ, ∀ x, ψ x = ∏ i, p i (x i)}\n    let Biseparable := {φ : Basis → ℂ //\n      (∑ x, Complex.normSq (φ x) = 1) ∧\n        ∃ A : Finset (Fin N), A.Nonempty ∧ Aᶜ.Nonempty ∧\n          ∃ a : (A → Fin 2) → ℂ, ∃ b : ((Aᶜ : Finset (Fin N)) → Fin 2) → ℂ,\n            ∀ x, φ x = a (fun i => x i) * b (fun i => x i)}\n    let G : (Basis → ℂ) → ℝ := fun ψ =>\n      1 - (⨆ φ : Biseparable, Complex.normSq (dotProduct (star φ.1) ψ))\n    let E : Matrix Basis Basis ℂ → ℝ := fun U =>\n      ⨆ ψ : FullySeparable, G (U.mulVec ψ.1)\n    ∃ U : Matrix Basis Basis ℂ,\n      U.conjTranspose * U = 1 ∧ U * U.conjTranspose = 1 ∧\n        E U ≠ E U.conjTranspose",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal S_N$ be the set of normalized fully separable pure states, namely products of $N$ single-qubit pure states.",
+      "id": "fully-separable-inputs",
+      "lean_fragment": "    let FullySeparable := {ψ : Basis → ℂ //\n      (∑ x, Complex.normSq (ψ x) = 1) ∧\n        ∃ p : Fin N → Fin 2 → ℂ, ∀ x, ψ x = ∏ i, p i (x i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal B_N$ be the set of normalized pure states that factor across at least one bipartition into two nonempty sets of qubits.",
+      "id": "biseparable-overlap-states",
+      "lean_fragment": "    let Biseparable := {φ : Basis → ℂ //\n      (∑ x, Complex.normSq (φ x) = 1) ∧\n        ∃ A : Finset (Fin N), A.Nonempty ∧ Aᶜ.Nonempty ∧\n          ∃ a : (A → Fin 2) → ℂ, ∃ b : ((Aᶜ : Finset (Fin N)) → Fin 2) → ℂ,\n            ∀ x, φ x = a (fun i => x i) * b (fun i => x i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a normalized pure state $\\psi$, define the generalized geometric measure by\n$$G(\\psi)=1-\\max_{\\phi\\in\\mathcal B_N}|\\langle\\phi,\\psi\\rangle|^2.$$",
+      "id": "generalized-geometric-measure",
+      "lean_fragment": "    let G : (Basis → ℂ) → ℝ := fun ψ =>\n      1 - (⨆ φ : Biseparable, Complex.normSq (dotProduct (star φ.1) ψ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entangling and disentangling powers both optimize over all fully separable input states.\n$$E_N(U)=\\max_{\\psi\\in\\mathcal S_N}G(U\\psi),\\qquad D_N(U)=E_N(U^\\dagger)=\\max_{\\psi\\in\\mathcal S_N}G(U^\\dagger\\psi).$$",
+      "id": "entangling-and-disentangling-powers",
+      "lean_fragment": "    let E : Matrix Basis Basis ℂ → ℝ := fun U =>\n      ⨆ ψ : FullySeparable, G (U.mulVec ψ.1)\n    ∃ U : Matrix Basis Basis ℂ,\n      U.conjTranspose * U = 1 ∧ U * U.conjTranspose = 1 ∧\n        E U ≠ E U.conjTranspose",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3987b8358f3a79524b1f0e29c6ab357b5ece57ae",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for one multiqubit unitary whose greatest genuine multipartite entanglement from a fully separable pure input differs from the greatest amount obtainable with its adjoint. Both optima range over normalized product inputs and use the generalized geometric measure.",
+      "credit": "Mrinmoy Samanta, Sudipta Mondal and Aditi Sen (De) asked the multipartite question and reported numerical evidence from explicitly constructed non-diagonal circuits in their May 2025 preprint. They cite Noah Linden, John A. Smolin and Andreas Winter for the earlier bipartite result.",
+      "motivation": "Earlier bipartite work found that a unitary transformation can have different entangling and disentangling powers. The authors ask whether this asymmetry can occur when a unitary acts on at least three qubits.",
+      "statement": "Does there exist an integer $N\\ge 3$ and a unitary operator $U$ on $(\\mathbb C^2)^{\\otimes N}$ such that\n$$E_N(U)\\ne D_N(U)?$$",
+      "title": "Can a multiqubit unitary have unequal entangling and disentangling powers?"
+    },
+    "zh": {
+      "contribution": "冻结命题询问是否存在一个多量子比特酉算子，使它与其伴随从完全可分纯态出发所能产生的真正多体纠缠的最大值不同。两边都在所有归一化的乘积输入纯态上取最大值，并使用广义几何测度。",
+      "credit": "Mrinmoy Samanta、Sudipta Mondal 和 Aditi Sen (De) 在二〇二五年五月的预印本中提出了此多方问题，并用显式非对角电路报告了数值证据。作者引用 Noah Linden、John A. Smolin 和 Andreas Winter 的早先二方结果。",
+      "motivation": "早先的二方研究表明，酉变换的纠缠能力和解纠缠能力可以不同。原作者进一步询问，作用在至少三个量子比特上的酉算子是否也会出现这种差异。",
+      "statement": "是否存在整数 $N\\ge 3$ 与作用于 $(\\mathbb C^2)^{\\otimes N}$ 的酉算子 $U$，使得\n$$E_N(U)\\ne D_N(U)?$$",
+      "title": "多量子比特酉算子的纠缠能力与解纠缠能力能否不等？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190012-4BD6-UnequalEntanglingAndDisentanglingPowersOfQubitUnitaries",
+  "review_scope": {
+    "boundary_cases": "Three qubits are the first allowed case. Either parity is permitted. Both blocks of any bipartition must contain a qubit.",
+    "correspondence": {
+      "conclusion": "The existential witness must have different maximum generalized geometric measure values under its forward and adjoint actions on fully separable pure inputs.",
+      "correspondence": "The finite binary basis indexes the complex amplitudes, product factorizations specify the state subtypes, the supremum represents each attained maximum and the conjugate transpose represents the adjoint.",
+      "definitions": "Equations One and Two give the optimizations over fully separable pure states. Appendix A, subsection One defines the measure through the overlap with non-genuinely multipartite entangled pure states.",
+      "hypotheses": "The domain is an integer number of qubits of at least three and a complex unitary on the resulting tensor product. Input and comparison states are normalized.",
+      "reviewer": "site-review-wrc_femhSSupchgwJrHNUf1jwCXS-4Wtru3ZSkQPx5o",
+      "scope": "The proposition follows the existence question on page two. The introduction discusses persistence at arbitrary system sizes. Appendix B, subsection Three proposes equality for arbitrary diagonal unitaries.",
+      "source_statement": "The closing paragraph of Section Two, subsection A asks whether a unitary and its adjoint can exhibit unequal powers in a multipartite regime."
+    },
+    "dependencies": "The interpretation uses the two power definitions and generalized geometric measure in the paper and finite-dimensional compactness for the supremum formulation. The Lean target imports Mathlib.",
+    "domains": "Use the complex tensor product of two-dimensional spaces, real measure values and a finite qubit index set with at least three elements.",
+    "nonvacuity": "Product basis vectors belong to both optimization families and unitary matrices exist at each size. A witness must additionally satisfy the strict inequality of the two maxima.",
+    "preparer": "site-publication-3987b8358f3a79524b1f0e29c6ab357b5ece57ae",
+    "reviewer": "site-review-wrc_femhSSupchgwJrHNUf1jwCXS-4Wtru3ZSkQPx5o",
+    "source_sha256": "defe0886154eaeadf7a00a9cedbe52c70f5a083529372ae47c4274e878bd1604",
+    "target_digest": "237615f47728a668a51a3fc06716a79528d2da34ac63aec43095e59749010bda"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mrinmoy Samanta",
+      "Sudipta Mondal",
+      "Aditi Sen (De)"
+    ],
+    "locator": "Page two, Section Two, subsection A, closing paragraph. Equations One and Two and Appendix A, subsection One supply the definitions.",
+    "path": "README.md",
+    "prior_credit": "Mrinmoy Samanta, Sudipta Mondal and Aditi Sen (De) posed the question and reported numerical evidence from explicit non-diagonal circuits in Section Three, subsection One.",
+    "revision": "3987b8358f3a79524b1f0e29c6ab357b5ece57ae",
+    "sha256": "defe0886154eaeadf7a00a9cedbe52c70f5a083529372ae47c4274e878bd1604"
+  },
+  "source_digest": "defe0886154eaeadf7a00a9cedbe52c70f5a083529372ae47c4274e878bd1604",
+  "sources": {
+    "README.md": {
+      "sha256": "defe0886154eaeadf7a00a9cedbe52c70f5a083529372ae47c4274e878bd1604"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ N : ℕ, 3 ≤ N ∧\n    let Basis := Fin N → Fin 2\n    let FullySeparable := {ψ : Basis → ℂ //\n      (∑ x, Complex.normSq (ψ x) = 1) ∧\n        ∃ p : Fin N → Fin 2 → ℂ, ∀ x, ψ x = ∏ i, p i (x i)}\n    let Biseparable := {φ : Basis → ℂ //\n      (∑ x, Complex.normSq (φ x) = 1) ∧\n        ∃ A : Finset (Fin N), A.Nonempty ∧ Aᶜ.Nonempty ∧\n          ∃ a : (A → Fin 2) → ℂ, ∃ b : ((Aᶜ : Finset (Fin N)) → Fin 2) → ℂ,\n            ∀ x, φ x = a (fun i => x i) * b (fun i => x i)}\n    let G : (Basis → ℂ) → ℝ := fun ψ =>\n      1 - (⨆ φ : Biseparable, Complex.normSq (dotProduct (star φ.1) ψ))\n    let E : Matrix Basis Basis ℂ → ℝ := fun U =>\n      ⨆ ψ : FullySeparable, G (U.mulVec ψ.1)\n    ∃ U : Matrix Basis Basis ℂ,\n      U.conjTranspose * U = 1 ∧ U * U.conjTranspose = 1 ∧\n        E U ≠ E U.conjTranspose\n",
+    "state": "preparing",
+    "target_digest": "237615f47728a668a51a3fc06716a79528d2da34ac63aec43095e59749010bda"
+  },
+  "target_id": "proposition"
+}
