@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190012-4BD6-UnequalEntanglingAndDisentanglingPowersOfQubitUnitaries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an integer $N\\ge 3$ and a unitary operator $U$ on $(\\mathbb C^2)^{\\otimes N}$ such that\n$$E_N(U)\\ne D_N(U)?$$",
+          "title": "Can a multiqubit unitary have unequal entangling and disentangling powers?",
+          "value": "The question asks whether a multiqubit unitary and its adjoint can generate different maximum amounts of genuine multipartite entanglement from fully separable pure states."
+        },
+        "zh": {
+          "statement": "是否存在整数 $N\\ge 3$ 与作用于 $(\\mathbb C^2)^{\\otimes N}$ 的酉算子 $U$，使得\n$$E_N(U)\\ne D_N(U)?$$",
+          "title": "多量子比特酉算子的纠缠能力与解纠缠能力能否不等？",
+          "value": "本题考察同一个多量子比特酉算子及其伴随从完全可分纯态出发所能生成的真正多体纠缠的最大值是否可以不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mrinmoy Samanta",
+          "Sudipta Mondal",
+          "Aditi Sen (De)"
+        ],
+        "locator": "Page two, Section Two, subsection A, closing paragraph. Equations One and Two and Appendix A, subsection One supply the definitions.",
+        "path": "README.md",
+        "prior_credit": "Mrinmoy Samanta, Sudipta Mondal and Aditi Sen (De) posed the question and reported numerical evidence from explicit non-diagonal circuits in Section Three, subsection One.",
+        "revision": "3987b8358f3a79524b1f0e29c6ab357b5ece57ae",
+        "sha256": "defe0886154eaeadf7a00a9cedbe52c70f5a083529372ae47c4274e878bd1604"
+      },
+      "state": "preparing",
+      "target_digest": "237615f47728a668a51a3fc06716a79528d2da34ac63aec43095e59749010bda"
+    }
+  }
 }
